@@ -1,0 +1,11 @@
+# https://chetanrajpal.github.io/robots.txt
+User-agent: *
+Allow: /
+
+# Stylesheets and scripts must stay crawlable so search engines can render the page.
+Disallow: /README.md
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /vite.config.js
+
+Sitemap: https://chetanrajpal.github.io/sitemap.xml
