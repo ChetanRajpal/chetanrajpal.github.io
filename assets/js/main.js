@@ -18,6 +18,11 @@ window.initProjectsSwiper = function initProjectsSwiper() {
     loop: false,
     rewind: true,
     spaceBetween: 24,
+    breakpoints: {
+      768: {
+        spaceBetween: 40,
+      },
+    },
     slidesPerView: "auto",
     grabCursor: true,
     speed: 600,

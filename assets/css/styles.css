@@ -518,6 +518,17 @@ animation: animateBlob 5s linear infinite;
   position: relative;
   justify-self: center;
 }
+.about__image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("../img/chetan-focused.png") center / 100% 100% no-repeat;
+  filter: blur(22px);
+  opacity: .42;
+  transform: scale(.98);
+  pointer-events: none;
+}
 .about__image .blob-animate:nth-child(1) {
   top: 1.5rem;
   left: 1rem;
@@ -527,6 +538,8 @@ animation: animateBlob 5s linear infinite;
   bottom: .5rem;
 }
 .about__perfil {
+  position: relative;
+  z-index: 1;
   width: 220px;
 
   -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 55%, rgba(0,0,0,.85) 78%, transparent 100%);
@@ -656,6 +669,71 @@ animation: animateBlob 5s linear infinite;
 }
 .contact__content {
   row-gap: 3rem;
+}
+.contact__form-wrap {
+  width: min(100%, 48rem);
+  justify-self: center;
+  margin: 3rem auto 0;
+  text-align: left;
+}
+.contact__form-wrap .contact__title {
+  margin-bottom: 1.25rem;
+  font-size: var(--normal-font-size);
+  color: var(--text-color);
+  font-family: var(--second-font);
+  font-weight: var(--font-regular);
+}
+.contact__form {
+  display: grid;
+  gap: 1.25rem;
+}
+.contact__form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.contact__form-field {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  width: 100%;
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+}
+.contact__form-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 1rem;
+  outline: none;
+  background: var(--container-color);
+  color: var(--title-color);
+  font: inherit;
+  font-weight: var(--font-regular);
+  transition: border-color .3s, box-shadow .3s;
+}
+.contact__form-input::placeholder {
+  color: var(--text-color-light);
+  opacity: 1;
+}
+.contact__form-input:focus {
+  border-color: var(--first-color);
+  box-shadow: 0 0 0 3px var(--surface-border);
+}
+.contact__form-input:focus:invalid {
+  border-color: #d96868;
+}
+.contact__form-message {
+  min-height: 9rem;
+  resize: vertical;
+}
+.contact__form-submit {
+  justify-self: center;
+  cursor: pointer;
 }
 .contact__info {
   row-gap: 1rem;
@@ -980,8 +1058,14 @@ body.nav-open {
 .contact__description {
     font-size: var(--h2-font-size);
   }
+.contact__form-wrap .contact__title {
+    font-size: var(--h2-font-size);
+  }
 .contact__content {
     grid-template-columns: repeat(3, 1fr);
+  }
+.contact__form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 .contact__info {
     row-gap: 1.5rem;
@@ -1181,7 +1265,7 @@ body {
   width: min(340px, 82vw);
 }
 .recommendation-card .projects__img {
-  object-position: center 22%;
+  object-position: center top;
 }
 .recommendation-card .projects__subtitle {
   -webkit-line-clamp: 3;
@@ -1300,7 +1384,7 @@ html {
   margin-inline: auto;
 }
 .recommendations .swiper-wrapper {
-  justify-content: center;
+  justify-content: flex-start;
 }
 /* Every card shows the same short excerpt; the full text opens in the dialog */
 .recommendation-card__quote {
@@ -1489,6 +1573,14 @@ html {
 .recommendation-card {
   box-shadow: 0 6px 16px hsla(240, 70%, 2%, 0.12);
 }
+.recommendation-card .projects__data {
+  min-height: 0;
+  margin-block: 0;
+  gap: .25rem;
+}
+.recommendation-card .projects__title {
+  min-height: 0;
+}
 .recommendation-card .projects__img {
   aspect-ratio: auto;
 }
@@ -1504,10 +1596,9 @@ html {
 .skills__container {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-/* Recommendation cards sit apart from each other */
 .recommendations .swiper-wrapper {
-  gap: 2.5rem;
+    justify-content: center;
+  }
 }
 /* Tighter spacing so the skills cards and the recommendations cards each sit fully on screen */
 .skills .section__title {
@@ -1521,7 +1612,12 @@ html {
   margin-bottom: 0;
 }
 .recommendation-card .projects__img {
-  height: 180px;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: center;
 }
 /* Pink glow on skills and journey cards, matching the recommendation cards */
 .skills__card,
@@ -1557,5 +1653,7 @@ html {
   #skills          { padding-block: 2rem 3rem; }
   #recommendations { padding-block: 1.5rem 4rem; }
   #journey         { padding-block: 1rem 4rem; }
-  #contact         { padding-block: 5rem 5rem; }
+  #contact         { padding-block: 2rem 2rem; }
+  .contact__container { padding-bottom: 0; }
+  .footer { padding-top: 2rem; }
 }

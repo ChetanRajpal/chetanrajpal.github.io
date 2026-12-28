@@ -18,7 +18,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://forms.un-static.com"
   >
 
   <meta property="og:type" content="website">
@@ -92,17 +92,17 @@
   </script>
 
   <link rel="canonical" href="https://chetanrajpal.github.io/">
-  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="assets/css/styles.css?v=20261212-1" as="style">
   <link rel="preload" href="assets/img/chetan-portrait.png" as="image" type="image/png">
-  <link rel="preload" href="assets/js/main.js?v=20261212-1" as="script">
+  <link rel="preload" href="assets/js/main.js?v=20261229-swiper-1" as="script">
+  <link rel="preload" href="assets/css/styles.css?direct&v=20261229-release-1" as="style">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
-  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261212-1">
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css?direct&v=20261229-release-1">
+  <link rel="stylesheet" href="assets/css/styles.css?direct&v=20261229-release-1">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
 
   <style>
@@ -172,10 +172,18 @@
   <div class="site-loader" aria-hidden="true">
     <div class="site-loader__content">
       <div class="site-loader__ring"></div>
-      <p class="site-loader__title">Chetan Portfolio</p>
+      <p class="site-loader__title">Chetan's Portfolio</p>
       <p class="site-loader__text">Loading the latest work...</p>
     </div>
   </div>
+  <script>
+    // Remove the loader even if the main stylesheet or UI script fails to load.
+    window.setTimeout(() => {
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("is-ready");
+      document.querySelector(".site-loader")?.remove();
+    }, 3000);
+  </script>
 
   <header class="header" id="header">
     <div class="blob-animate"></div>
@@ -281,7 +289,7 @@
         <div class="about__image">
           <div class="blob-animate"></div>
           <div class="blob-animate"></div>
-          <img src="assets/img/chetan-portrait.png" alt="Chetan Rajpal, AI & DevOps Engineer" class="about__perfil">
+          <img src="assets/img/chetan-focused.png" alt="Chetan Rajpal, AI & DevOps Engineer" class="about__perfil">
         </div>
       </div>
     </section>
@@ -512,14 +520,60 @@
     <section class="contact section" id="contact">
       <div class="contact__container container grid">
         <div class="contact__data">
-          <h2 class="section__title">Contact Me</h2>
+          <h2 class="section__title">
+            <span>Contact</span>
+            <br> Me
+          </h2>
 
-          <p class="contact__description">Email me for a coffe chat.</p>
+          <div class="contact__form-wrap">
+            <h3 class="contact__title">Send Me a Message for a coffee chat.</h3>
+            <form
+              class="contact__form"
+              action="https://forms.un-static.com/forms/ab586de913419a1000783058c86e5433055258d8"
+              method="POST"
+            >
+              <div class="contact__form-fields">
+                <label class="contact__form-field">
+                  <span>Your name</span>
+                  <input
+                    class="contact__form-input"
+                    type="text"
+                    name="fullname"
+                    autocomplete="name"
+                    placeholder="Full name"
+                    required
+                  >
+                </label>
 
-          <button class="contact__button button" id="contact-btn" type="button">
-            Copy email <i class="ri-file-copy-line" aria-hidden="true"></i>
-            <span class="contact__email" id="contact-email">chetanrajpal04@gmail.com</span>
-          </button>
+                <label class="contact__form-field">
+                  <span>Email address</span>
+                  <input
+                    class="contact__form-input"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    required
+                  >
+                </label>
+              </div>
+
+              <label class="contact__form-field">
+                <span>Message</span>
+                <textarea
+                  class="contact__form-input contact__form-message"
+                  name="message"
+                  rows="6"
+                  placeholder="How can I help?"
+                  required
+                ></textarea>
+              </label>
+
+              <button class="button contact__form-submit" type="submit">
+                Send message <i class="ri-send-plane-line" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
         </div>
 
         <div class="contact__content grid">
@@ -570,6 +624,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </section>
   </main>
@@ -586,12 +641,12 @@
     </div>
   </footer>
 
+  <script src="assets/js/site-ui.js?v=20261228-2"></script>
   <script src="assets/js/scrollreveal.min.js"></script>
   <script src="assets/js/swiper-bundle.min.js"></script>
   <!-- Pinned: the unpinned /lib/ path no longer exists in anime.js v5 -->
   <script src="https://cdn.jsdelivr.net/npm/animejs@5.0.1/dist/bundles/anime.umd.min.js"></script>
-  <script src="assets/js/site-ui.js?v=20261212-1"></script>
   <script src="assets/js/home-page.js?v=20261212-1"></script>
-  <script src="assets/js/main.js?v=20261212-1"></script>
+  <script src="assets/js/main.js?v=20261229-swiper-1"></script>
 </body>
 </html>
